@@ -169,6 +169,21 @@ export default function ProjectsSection() {
       url: "https://dev.to/alananayadev",
     },
     {
+      title: "Personal Tech Blog",
+      category: "Writing / Personal Blog",
+      description:
+        "My personal blog where I share in-depth articles on mobile development, product thinking, and workflow experimentation, highlighting lessons from real-world shipping.",
+      highlights: [
+        "Publishes actionable deep dives for iOS, Flutter, and product strategy",
+        "Custom-built theme focused on readability and fast performance",
+        "Features curated resources, snippets, and experiments for builders",
+      ],
+      technologies: ["Next.js", "React", "Tailwind CSS", "MDX"],
+      status: "live",
+      icon: Globe,
+      url: "https://blog.alananaya.dev/",
+    },
+    {
       title: "Cross-Platform Mobile Apps",
       category: "Mobile Development",
       description:
@@ -210,3 +225,4 @@ export default function ProjectsSection() {
     </section>
   );
 }
+

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Download, ChevronDown } from "lucide-react";
-import ProfilePic from "../../assets/img/profile.png";
+import ProfilePic from "../../assets/img/profile.jpg";
 
 export default function HeroSection() {
   const [showContent, setShowContent] = useState(false);
@@ -25,14 +25,13 @@ export default function HeroSection() {
         }`}
       >
         <div className="mb-8">
-          <div className="w-32 h-32 mx-auto mb-8 rounded-full glass-card flex items-center justify-center border-2 border-white/20 hover:scale-110 transition-all duration-500">
-            <div className="text-center">
-              <img
-                src={ProfilePic}
-                alt="profile_img"
-                className="rounded-full"
-              />
-            </div>
+          <div className="w-32 h-32 mx-auto mb-8 rounded-full glass-card border-2 border-white/20 overflow-hidden hover:scale-110 transition-all duration-500">
+            <img
+              src={ProfilePic}
+              alt="Portrait of Alan Anaya"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
           </div>
 
           <h1 className="text-5xl md:text-7xl font-extralight text-white tracking-tight mb-4">
@@ -64,7 +63,15 @@ export default function HeroSection() {
             >
               View Experience
             </a>
+            <a
+              href="https://blog.alananaya.dev"
+              target="_blank"
+              className="px-8 py-4 glass-card rounded-full border border-white/20 text-white hover:bg-white/10 transition-all duration-300 hover:scale-105"
+            >
+              Dev Blog
+            </a>
           </div>
+          
         </div>
       </div>
 
@@ -79,3 +86,4 @@ export default function HeroSection() {
     </section>
   );
 }
+
