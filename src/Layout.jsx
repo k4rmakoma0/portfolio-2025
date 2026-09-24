@@ -199,97 +199,147 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-white font-sans custom-cursor-area print:bg-white print:text-black">
-      <div className="cursor-dot"></div>
-      <div className="cursor-outline"></div>
+    <div className="relative min-h-screen bg-[#05070d] text-white font-sans custom-cursor-area print:bg-white print:text-black selection:bg-sky-500/30 selection:text-sky-200">
+      <div className="cursor-dot hidden md:block"></div>
+      <div className="cursor-outline hidden md:block"></div>
 
-      {/* Background */}
-      <div className="fixed inset-0 z-0 print:hidden">
+      {/* Atmospheric Background with Ambient Mesh Lights */}
+      <div className="fixed inset-0 z-0 print:hidden overflow-hidden pointer-events-none">
         <img
           src={BackgroundImage}
-          height={"100%"}
-          width={"100%"}
-          className="w-full h-full"
+          alt="Ambient Background"
+          className="w-full h-full object-cover opacity-25 mix-blend-screen scale-105 filter blur-[1px]"
         />
+        {/* Modern ambient radial glow orbs */}
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-sky-600/10 blur-[130px] animate-pulse" />
+        <div className="absolute top-1/3 -right-40 w-[550px] h-[550px] rounded-full bg-blue-700/10 blur-[150px]" />
+        <div className="absolute -bottom-40 left-1/4 w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-[140px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#05070d]/60 via-[#05070d]/85 to-[#05070d]" />
       </div>
 
-      {/* Sidebar Navigation */}
-      <aside className="fixed inset-y-0 left-0 flex flex-col gap-3 sm:gap-4 py-6 px-3 items-center bg-transparent z-50 print:hidden">
-        {navigationItems.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
-            <a
-              key={item.title}
-              href={`#${item.id}`}
-              onClick={() => setActiveSection(item.id)}
-              title={item.title}
-              aria-label={`Go to ${item.title}`}
-              className={`liquid-glass-nav-item w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 will-change-transform ${
-                isActive
-                  ? "bg-white text-black scale-105 shadow-md"
-                  : "text-white hover:scale-105"
-              }`}
-              style={{
-                background: isActive
-                  ? "white"
-                  : `
-                                        linear-gradient(135deg, 
-                                            rgba(255, 255, 255, 0.15) 0%,
-                                            rgba(255, 255, 255, 0.05) 50%,
-                                            rgba(255, 255, 255, 0.15) 100%
-                                        )
-                                    `,
-                backdropFilter: "blur(20px) saturate(180%)",
-                WebkitBackdropFilter: "blur(20px) saturate(180%)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                boxShadow: isActive
-                  ? "0 8px 32px rgba(255, 255, 255, 0.3)"
-                  : `
-                                        0 4px 16px rgba(0, 0, 0, 0.3),
-                                        inset 0 1px 0 rgba(255, 255, 255, 0.3)
-                                    `,
-              }}
-            >
-              <item.icon className="w-4 h-4" />
-            </a>
-          );
-        })}
+      {/* Desktop Floating Dock Navigation */}
+      <aside className="hidden md:flex fixed inset-y-0 left-6 flex-col justify-center items-center z-50 print:hidden pointer-events-none">
+        <nav className="pointer-events-auto p-2 rounded-full glass-panel flex flex-col gap-3 shadow-2xl border border-white/10 backdrop-blur-2xl">
+          {navigationItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.title}
+                href={`#${item.id}`}
+                onClick={() => setActiveSection(item.id)}
+                title={item.title}
+                aria-label={`Go to ${item.title}`}
+                className={`group relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  isActive
+                    ? "bg-white text-black shadow-lg shadow-white/20 scale-105"
+                    : "text-white/70 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                <item.icon className="w-[18px] h-[18px] transition-transform group-hover:scale-110" />
+                {/* Tooltip */}
+                <span className="absolute left-14 px-3 py-1 bg-black/90 text-white text-xs font-light rounded-lg border border-white/10 shadow-xl opacity-0 translate-x-[-8px] pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap z-50">
+                  {item.title}
+                </span>
+              </a>
+            );
+          })}
 
-        <button
-          onClick={handleDownload}
-          title="Download Resume"
-          aria-label="Download resume as PDF"
-          className="liquid-glass-nav-item w-10 h-10 mt-auto rounded-full flex items-center justify-center transition-all duration-300 text-white hover:scale-105 will-change-transform"
-          style={{
-            background: `
-                            linear-gradient(135deg, 
-                                rgba(255, 255, 255, 0.15) 0%,
-                                rgba(255, 255, 255, 0.05) 50%,
-                                rgba(255, 255, 255, 0.15) 100%
-                            )
-                        `,
-            backdropFilter: "blur(20px) saturate(180%)",
-            WebkitBackdropFilter: "blur(20px) saturate(180%)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            boxShadow: `
-                            0 4px 16px rgba(0, 0, 0, 0.3),
-                            inset 0 1px 0 rgba(255, 255, 255, 0.3)
-                        `,
-          }}
-        >
-          <Download className="w-4 h-4" />
-        </button>
+          <div className="w-6 h-[1px] bg-white/10 my-1 mx-auto" />
+
+          <button
+            onClick={handleDownload}
+            title="Download Resume (PDF)"
+            aria-label="Download resume as PDF"
+            className="group relative w-11 h-11 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-all duration-300"
+          >
+            <Download className="w-[18px] h-[18px] transition-transform group-hover:scale-110" />
+            <span className="absolute left-14 px-3 py-1 bg-black/90 text-white text-xs font-light rounded-lg border border-white/10 shadow-xl opacity-0 translate-x-[-8px] pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap z-50">
+              Download CV
+            </span>
+          </button>
+        </nav>
       </aside>
 
-      {/* Main Content */}
+      {/* Mobile Floating Bottom Navigation Bar */}
+      <div className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 print:hidden w-[90%] max-w-sm">
+        <nav className="px-4 py-2.5 rounded-full glass-panel flex items-center justify-between shadow-2xl border border-white/15 backdrop-blur-2xl">
+          {navigationItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.title}
+                href={`#${item.id}`}
+                onClick={() => setActiveSection(item.id)}
+                aria-label={`Go to ${item.title}`}
+                className={`p-2.5 rounded-full transition-all duration-200 ${
+                  isActive
+                    ? "bg-white text-black scale-110 shadow-md"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                <item.icon className="w-5 h-5" />
+              </a>
+            );
+          })}
+          <button
+            onClick={handleDownload}
+            aria-label="Download resume"
+            className="p-2.5 rounded-full text-white/70 hover:text-white"
+          >
+            <Download className="w-5 h-5" />
+          </button>
+        </nav>
+      </div>
+
+      {/* Main Content Container */}
       <main
         ref={mainRef}
-        className="relative z-10 flex flex-col items-center w-full px-4 custom-scrollbar overflow-y-auto min-h-screen sm:pl-20 md:pl-24 lg:pl-28 print:pl-0 print:px-8"
+        className="relative z-10 flex flex-col items-center w-full px-4 sm:px-6 custom-scrollbar overflow-y-auto min-h-screen md:pl-28 lg:pl-32 print:pl-0 print:px-8"
       >
         {children}
+
+        {/* Modern Footer */}
+        <footer className="w-full max-w-6xl mt-24 pb-20 md:pb-12 pt-10 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-white/50 text-xs font-light print:hidden">
+          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+            <span className="font-normal text-white/80">Alan Anaya</span>
+            <span className="hidden sm:inline">•</span>
+            <span>Senior iOS Developer at Luxoft (United Airlines)</span>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-white/70">Guadalajara, MX (CST)</span>
+            </div>
+            <a
+              href="https://github.com/alanXdev0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/alanxdev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://blog.alananaya.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Blog
+            </a>
+          </div>
+        </footer>
       </main>
 
-      <style jsx global>{`
+      <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800;900&display=swap");
 
         html {

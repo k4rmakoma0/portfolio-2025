@@ -5,23 +5,18 @@
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-This is my **personal portfolio** showcasing my experience, projects, and publications in **iOS, Android, Web, and Cross-Platform development**.  
-The site is designed to be minimalist, professional, and focused on **Mobile Development**.
+This is my **personal portfolio** showcasing my experience, projects, and publications as a **Senior iOS & Mobile Software Engineer**.  
+Currently developing enterprise iOS software at **Luxoft** for **United Airlines**.
 
 ---
 
 ## ✨ Features
 
-- 🎨 Modern design with **React + TailwindCSS**  
-- 🧭 Sidebar navigation with **Intersection Observer** (highlights active section)  
-- 🖨️ **Print mode** support (export profile as PDF)  
-- ⚡ Smooth animations and custom UI  
-- 📑 Sections included:  
-  - Hero / About  
-  - Experience  
-  - Projects  
-  - Contact  
-  - Publications  
+- 🎨 **Modern 2025/2026 UI Design**: Bento grid layouts, frosted glassmorphism (`backdrop-filter: blur`), ambient lighting, and refined responsive surfaces.
+- ✈️ **Enterprise iOS Experience**: Native iOS development in Swift, SwiftUI, and UIKit for United Airlines via Luxoft.
+- 🧭 **Dual-Mode Floating Dock Navigation**: Responsive left floating dock on desktop and sleek bottom glass pill on mobile with active section detection via Intersection Observer.
+- 🖨️ **Print Mode**: High-contrast, paper-optimized print layout for direct CV export.
+- ⚡ **Interactive Elements**: Instant email clipboard copy, live category filtering, and micro-interactions.  
 
 ---
 

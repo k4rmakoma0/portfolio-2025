@@ -1,14 +1,13 @@
 import React from "react";
 import {
   ExternalLink,
-  Image as ImageIcon,
   Smartphone,
   Globe,
-  Brain,
-  ShoppingCart,
   Calendar,
   CheckSquare,
   BookOpen,
+  Sparkles,
+  ArrowUpRight,
 } from "lucide-react";
 
 const ProjectCard = ({
@@ -19,85 +18,99 @@ const ProjectCard = ({
   highlights,
   status,
   icon: Icon,
-  index,
   url,
 }) => (
-  <div
-    className="glass-card rounded-2xl overflow-hidden hover:scale-105 transition-all duration-500"
-    style={{ animationDelay: `${index * 150}ms` }}
-  >
-    <div className="h-48 bg-black/20 flex items-center justify-center border-b border-white/5 relative overflow-hidden group">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <div className="text-center z-10">
-        <Icon className="w-12 h-12 text-white/30 mx-auto mb-2 group-hover:scale-110 transition-transform duration-300" />
-        <p className="text-white/40 text-sm font-light">
-          {status === "published" ? "Technical Article" : "Mobile Application"}
+  <div className="glass-panel rounded-3xl overflow-hidden hover:border-white/30 transition-all duration-500 flex flex-col justify-between group">
+    <div>
+      {/* Visual Header */}
+      <div className="h-44 bg-gradient-to-b from-white/5 to-transparent flex flex-col items-center justify-center border-b border-white/10 relative overflow-hidden group-hover:from-sky-500/10 transition-colors duration-500">
+        <div className="absolute inset-0 bg-gradient-to-tr from-sky-500/10 via-transparent to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/50 group-hover:text-sky-300 group-hover:border-sky-400/40 group-hover:scale-110 transition-all duration-300 shadow-inner z-10">
+          <Icon className="w-7 h-7" />
+        </div>
+        <span className="text-[11px] font-mono tracking-widest text-white/40 uppercase mt-3 z-10">
+          {category}
+        </span>
+      </div>
+
+      {/* Body Content */}
+      <div className="p-6 sm:p-7">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-mono">
+            {category}
+          </span>
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
+              status === "live" || status === "published"
+                ? "bg-emerald-400/15 text-emerald-300 border border-emerald-400/30"
+                : status === "enterprise"
+                ? "bg-sky-400/15 text-sky-200 border border-sky-400/30"
+                : "bg-blue-400/15 text-blue-300 border border-blue-400/30"
+            }`}
+          >
+            {status === "live"
+              ? "Live in Production"
+              : status === "published"
+              ? "Published"
+              : status === "enterprise"
+              ? "Enterprise Active"
+              : status}
+          </span>
+        </div>
+
+        <h3 className="text-xl font-normal text-white mb-2 group-hover:text-sky-200 transition-colors">
+          {title}
+        </h3>
+        <p className="text-white/75 text-sm font-light leading-relaxed mb-5">
+          {description}
         </p>
+
+        {highlights && (
+          <div className="mb-6 p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <ul className="space-y-1.5">
+              {highlights.map((highlight, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2 text-xs text-white/70 font-light"
+                >
+                  <span className="text-sky-400 mt-0.5 font-bold">•</span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-1.5 mb-6">
+          {technologies.map((tech, idx) => (
+            <span
+              key={idx}
+              className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/70 text-xs font-light"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
 
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-3">
-        <span className="px-3 py-1 bg-white/10 rounded-full text-xs text-white/80 border border-white/20">
-          {category}
-        </span>
-        <span
-          className={`px-2 py-1 rounded-full text-xs ${
-            status === "live" || status === "published"
-              ? "bg-green-500/20 text-green-300"
-              : status === "development"
-              ? "bg-blue-500/20 text-blue-300"
-              : status === "eod"
-              ? "bg-red-500/20 text-red-300"
-              : "bg-yellow-500/20 text-yellow-300"
-          }`}
-        >
-          {status === "eod" ? "End Of Support" : status}
-        </span>
-      </div>
-
-      <h3 className="text-xl font-medium text-white mb-3">{title}</h3>
-      <p className="text-white/80 leading-relaxed font-light mb-4 text-sm">
-        {description}
-      </p>
-
-      {highlights && (
-        <div className="mb-4">
-          <ul className="space-y-1">
-            {highlights.map((highlight, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-2 text-xs text-white/70"
-              >
-                <div className="w-1 h-1 rounded-full bg-white/50 mt-1.5 flex-shrink-0"></div>
-                <span className="font-light">{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="flex flex-wrap gap-2 mb-4">
-        {technologies.map((tech, idx) => (
-          <span
-            key={idx}
-            className="px-2 py-1 bg-white/5 rounded text-xs text-white/70 border border-white/10"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-      {url.length > 0 ? (
+    {/* Footer CTA */}
+    <div className="p-6 sm:p-7 pt-0">
+      {url && url.length > 0 ? (
         <a
-          className="w-full py-2 glass-card rounded-lg border border-white/20 text-white/80 hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2"
           href={url}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
+          className="w-full py-2.5 rounded-xl glass-panel text-white/90 hover:text-white hover:bg-white/10 hover:border-white/30 text-xs font-normal transition-all duration-300 flex items-center justify-center gap-1.5 group-hover:border-sky-400/40"
         >
-          <ExternalLink className="w-4 h-4" />
-          View Details
+          <span>Explore Product / Article</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-sky-300" />
         </a>
-      ) : null}
+      ) : (
+        <div className="w-full py-2.5 rounded-xl bg-white/5 text-white/40 text-xs text-center font-mono">
+          Private Enterprise Codebase
+        </div>
+      )}
     </div>
   </div>
 );
@@ -106,30 +119,28 @@ export default function ProjectsSection() {
   const projects = [
     {
       title: "PhoneTrackr",
-      category: "Mobile Development",
+      category: "Mobile · Flutter & iOS/Android",
       description:
-        "A Flutter-based mobile application that helps users identify the approximate city of incoming phone numbers using IFT (Instituto Federal de Telecomunicaciones) data. Designed with user safety in mind, it provides quick insights into the origin of unknown calls.",
+        "A safety-first mobile application that identifies the approximate municipality origin of incoming phone calls using Mexican IFT data. Created to help users identify potential fraud and unknown origins.",
       highlights: [
-        "First personal app built with Flutter",
-        "Enhances user safety by identifying call origins",
-        "Published on both Google Play Store and Apple App Store",
-        "Clean and intuitive UI with responsive performance",
+        "First personal app architected and published with Flutter & Dart",
+        "Live on both Apple App Store and Google Play Store",
+        "Clean, modern UI designed with reactive local caching for fast lookups",
       ],
-      technologies: ["Flutter", "Dart", "iOS", "Android", "REST APIs"],
+      technologies: ["Flutter", "Dart", "iOS", "Android", "REST APIs", "SQLite"],
       status: "live",
       icon: Smartphone,
       url: "https://phonetrackr.alananaya.dev/",
     },
     {
-      title: "ToPoLi",
-      category: "Productivity",
+      title: "ToPoLi (Tasks + Pomodoro)",
+      category: "Productivity & Mobile",
       description:
-        "A productivity app built with Flutter that combines task management through to-do lists with Pomodoro sessions to help users stay focused and organized throughout their day.",
+        "A minimalist productivity platform pairing structured to-do checklists with customizable Pomodoro focus cycles to maintain peak deep-work momentum.",
       highlights: [
-        "Blend of task lists and Pomodoro technique for effective productivity",
-        "Cross-platform app with smooth performance on iOS and Android",
-        "Clean, minimalist UI focused on usability",
-        "Published on both Google Play Store and Apple App Store",
+        "Blends structured checklists with timed intervals for enhanced daily flow",
+        "Cross-platform responsive release on iOS and Android",
+        "Sleek distraction-free user interface focused on frictionless usability",
       ],
       technologies: ["Flutter", "Dart", "iOS", "Android", "State Management"],
       status: "live",
@@ -138,14 +149,13 @@ export default function ProjectsSection() {
     },
     {
       title: "VenueVent",
-      category: "Mobile Development",
+      category: "SwiftUI · Event Management",
       description:
-        "A mobile application built entirely with SwiftUI, designed for venue owners and event managers in Mexico. It allows users to manage events, track inventory, and optimize revenue directly from their phones.",
+        "A native iOS application engineered 100% with modern SwiftUI, tailored for event venue operators and event planners in Mexico to manage bookings, track inventory, and calculate revenue.",
       highlights: [
-        "Developed 100% in SwiftUI with modern iOS design principles",
-        "Tailored for event venue owners and administrators in Mexico",
-        "Features event scheduling, inventory management, and revenue tracking",
-        "Responsive and intuitive interface designed for daily business use",
+        "Built with 100% native SwiftUI and modern Apple human interface guidelines",
+        "Automated booking schedules, inventory tracking, and revenue reporting",
+        "CloudKit synchronization and local persistence via CoreData",
       ],
       technologies: ["SwiftUI", "Swift", "iOS", "CloudKit", "CoreData"],
       status: "live",
@@ -153,53 +163,46 @@ export default function ProjectsSection() {
       url: "https://venuevent.alananaya.dev/",
     },
     {
-      title:
-        "Using ChatGPT to Optimize Code in Xcode: A New Era of Development",
-      category: "Writing / Technical Articles",
+      title: "Optimizing Xcode Workflows with AI",
+      category: "Technical Writing · Dev.to",
       description:
-        "An article published on dev.to exploring how developers can integrate ChatGPT into their Xcode workflow to optimize and accelerate iOS development.",
+        "In-depth technical publication exploring pragmatic workflows for integrating generative AI and ChatGPT into Xcode for Swift refactoring, unit test generation, and architectural design.",
       highlights: [
-        "Explains practical use cases of ChatGPT in iOS development",
-        "Covers code generation, refactoring, and productivity improvements",
-        "Engaged readers from the iOS and broader developer community",
+        "Detailed real-world Xcode prompt engineering strategies for iOS engineers",
+        "Analyzes safety, hallucinations, and code review verifications",
+        "Read and discussed by thousands in the global iOS community",
       ],
-      technologies: ["Xcode", "iOS", "Swift", "ChatGPT", "Dev.to"],
+      technologies: ["Xcode", "iOS", "Swift", "ChatGPT API", "Dev.to"],
       status: "published",
       icon: BookOpen,
       url: "https://dev.to/alananayadev",
     },
     {
       title: "Personal Tech Blog",
-      category: "Writing / Personal Blog",
+      category: "Web Platform · MDX & Next.js",
       description:
-        "My personal blog where I share in-depth articles on mobile development, product thinking, and workflow experimentation, highlighting lessons from real-world shipping.",
+        "A customized digital publication where I document technical deep dives on iOS architecture, Swift concurrency, cross-platform benchmarks, and real-world mobile development.",
       highlights: [
-        "Publishes actionable deep dives for iOS, Flutter, and product strategy",
-        "Custom-built theme focused on readability and fast performance",
-        "Features curated resources, snippets, and experiments for builders",
+        "Custom design system optimized for code readability and dark mode",
+        "High performance metrics with Next.js and MDX content processing",
+        "Covers topics from low-level memory leaks to mobile system design",
       ],
-      technologies: ["Next.js", "React", "Tailwind CSS", "MDX"],
+      technologies: ["Next.js", "React", "Tailwind CSS", "MDX", "TypeScript"],
       status: "live",
       icon: Globe,
       url: "https://blog.alananaya.dev/",
     },
     {
-      title: "Cross-Platform Mobile Apps",
-      category: "Mobile Development",
+      title: "Custom Enterprise & Client Mobile Apps",
+      category: "Consulting · Mobile",
       description:
-        "Various freelance mobile applications built for clients using React Native, native iOS, and Android development approaches.",
+        "Tailored mobile and web solutions delivered for startup founders and enterprise partners across the Americas, ensuring reliable releases and solid foundations.",
       highlights: [
-        "Delivered projects on time and within budget",
-        "Responsive design across all devices",
-        "Ongoing support and maintenance",
+        "Delivered native iOS and Android modules on schedule",
+        "Integrated secure payment gateways and authenticated APIs",
+        "Long-term maintenance and store update support",
       ],
-      technologies: [
-        "React Native",
-        "Swift",
-        "Kotlin",
-        "JavaScript",
-        "Cross-Platform",
-      ],
+      technologies: ["Swift", "Kotlin", "React Native", "REST APIs", "Git"],
       status: "live",
       icon: Smartphone,
       url: "",
@@ -207,22 +210,29 @@ export default function ProjectsSection() {
   ];
 
   return (
-    <section id="projects" className="fade-in">
-      <div className="text-center mb-16">
-        <h2 className="text-sm font-light text-white/70 mb-3 uppercase tracking-widest">
-          Work
+    <section id="projects" className="fade-in scroll-mt-28">
+      {/* Section Header */}
+      <div className="text-center mb-14">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs uppercase tracking-widest text-sky-300 mb-3 border border-sky-400/20">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Selected Work</span>
+        </div>
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-extralight text-white tracking-tight">
+          Featured <span className="font-normal text-gradient-sky">Projects</span>
         </h2>
-        <p className="text-4xl md:text-5xl font-extralight text-white tracking-tight">
-          Featured Projects
+        <p className="text-white/60 font-light mt-3 max-w-xl mx-auto text-sm sm:text-base">
+          A showcase of enterprise mobile solutions, published applications, and developer publications.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {/* Project Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {projects.map((project, index) => (
-          <ProjectCard key={index} index={index} {...project} />
+          <ProjectCard key={index} {...project} />
         ))}
       </div>
     </section>
   );
 }
+
 
