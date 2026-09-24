@@ -30,7 +30,7 @@ export default function ContactSection() {
         <div className="space-y-4 mb-8">
           <div className="flex items-center justify-center gap-3 text-white/70">
             <Mail className="w-4 h-4" />
-            <span className="font-mono">hello@alananaya.dev</span>
+            <span className="font-mono">me@alananaya.dev</span>
           </div>
           <div className="flex items-center justify-center gap-3 text-white/70">
             <MapPin className="w-4 h-4" />
@@ -63,7 +63,7 @@ export default function ContactSection() {
 
         <a
           className="px-8 py-4 bg-white text-black font-medium rounded-full hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-          href="mailto:hello@alananaya.dev"
+          href="mailto:me@alananaya.dev"
         >
           Get In Touch
         </a>

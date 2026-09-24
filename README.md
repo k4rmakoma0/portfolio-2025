@@ -83,7 +83,7 @@ src/
 
 ## 📬 Contact
 
-- ✉️ Email: hello@alananaya.dev
+- ✉️ Email: me@alananaya.dev
 - 💼 LinkedIn: https://linkedin.com/in/alanxdev
 - 🐙 GitHub: https://github.com/alanXdev0
 
