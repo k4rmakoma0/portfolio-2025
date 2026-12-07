@@ -2,127 +2,609 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   AA · Precision Interlock — Monochrome + Precision Tech Blue Tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  /* Raw brand palette tokens */
+  --canvas-light: #fafafa;
+  --canvas-dark: #0a0a0b;
+
+  --surface-light: #ffffff;
+  --surface-dark: #111113;
+
+  --surface-elevated-light: #f4f4f5;
+  --surface-elevated-dark: #17171a;
+
+  --surface-subtle-light: rgba(10, 10, 11, 0.03);
+  --surface-subtle-dark: rgba(250, 250, 250, 0.03);
+
+  --surface-hover-light: rgba(10, 10, 11, 0.055);
+  --surface-hover-dark: rgba(250, 250, 250, 0.06);
+
+  --nav-bg-light: rgba(250, 250, 250, 0.82);
+  --nav-bg-dark: rgba(10, 10, 11, 0.82);
+
+  --fg-primary-light: #0a0a0b;
+  --fg-primary-dark: #fafafa;
+
+  --fg-secondary-light: #3f3f46;
+  --fg-secondary-dark: #b4b4bc;
+
+  --fg-muted-light: #6e6e73;
+  --fg-muted-dark: #8e8e93;
+
+  --fg-subtle-light: #8e8e93;
+  --fg-subtle-dark: #63636a;
+
+  --border-hairline-light: rgba(10, 10, 11, 0.09);
+  --border-hairline-dark: rgba(250, 250, 250, 0.09);
+
+  --border-strong-light: rgba(10, 10, 11, 0.18);
+  --border-strong-dark: rgba(250, 250, 250, 0.19);
+
+  --btn-primary-bg-light: #0a0a0b;
+  --btn-primary-bg-dark: #fafafa;
+
+  --btn-primary-fg-light: #fafafa;
+  --btn-primary-fg-dark: #0a0a0b;
+
+  --btn-primary-hover-light: #27272a;
+  --btn-primary-hover-dark: #e4e4e7;
+
+  /* Precision Tech Blue (Apple Silicon / Xcode / Linear cobalt-cyan) */
+  --accent-light: #0066cc;
+  --accent-dark: #38a3ff;
+
+  --accent-strong-light: #0052a3;
+  --accent-strong-dark: #60b8ff;
+
+  --accent-subtle-light: rgba(0, 102, 204, 0.08);
+  --accent-subtle-dark: rgba(56, 163, 255, 0.11);
+
+  --accent-border-light: rgba(0, 102, 204, 0.28);
+  --accent-border-dark: rgba(56, 163, 255, 0.34);
+
+  --accent-glow-light: rgba(0, 102, 204, 0.08);
+  --accent-glow-dark: rgba(56, 163, 255, 0.13);
+
+  --grid-line-light: rgba(10, 10, 11, 0.048);
+  --grid-line-dark: rgba(56, 163, 255, 0.055);
+
+  --spotlight-light: rgba(0, 102, 204, 0.065);
+  --spotlight-dark: rgba(56, 163, 255, 0.1);
+
+  --status-active-light: #15803d;
+  --status-active-dark: #34d399;
+
+  --selection-bg-light: rgba(0, 102, 204, 0.16);
+  --selection-bg-dark: rgba(56, 163, 255, 0.24);
+
+  --scrollbar-track-light: #fafafa;
+  --scrollbar-track-dark: #0a0a0b;
+
+  --scrollbar-thumb-light: #c4c4c9;
+  --scrollbar-thumb-dark: #323238;
+
+  /* Default (light) fallbacks for browsers without light-dark() */
+  --bg-canvas: var(--canvas-light);
+  --bg-surface: var(--surface-light);
+  --bg-surface-elevated: var(--surface-elevated-light);
+  --bg-surface-subtle: var(--surface-subtle-light);
+  --bg-surface-hover: var(--surface-hover-light);
+  --bg-nav: var(--nav-bg-light);
+  --fg-primary: var(--fg-primary-light);
+  --fg-secondary: var(--fg-secondary-light);
+  --fg-muted: var(--fg-muted-light);
+  --fg-subtle: var(--fg-subtle-light);
+  --border-hairline: var(--border-hairline-light);
+  --border-strong: var(--border-strong-light);
+  --btn-primary-bg: var(--btn-primary-bg-light);
+  --btn-primary-fg: var(--btn-primary-fg-light);
+  --btn-primary-hover: var(--btn-primary-hover-light);
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-subtle: var(--accent-subtle-light);
+  --accent-border: var(--accent-border-light);
+  --accent-glow: var(--accent-glow-light);
+  --grid-line: var(--grid-line-light);
+  --spotlight: var(--spotlight-light);
+  --status-active: var(--status-active-light);
+  --selection-bg: var(--selection-bg-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent);
+}
+
+/* Reflect manual override from <meta name="color-scheme"> back into CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Fallback dark tokens only for browsers without light-dark() */
+@supports not (color: light-dark(white, black)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --bg-canvas: var(--canvas-dark);
+      --bg-surface: var(--surface-dark);
+      --bg-surface-elevated: var(--surface-elevated-dark);
+      --bg-surface-subtle: var(--surface-subtle-dark);
+      --bg-surface-hover: var(--surface-hover-dark);
+      --bg-nav: var(--nav-bg-dark);
+      --fg-primary: var(--fg-primary-dark);
+      --fg-secondary: var(--fg-secondary-dark);
+      --fg-muted: var(--fg-muted-dark);
+      --fg-subtle: var(--fg-subtle-dark);
+      --border-hairline: var(--border-hairline-dark);
+      --border-strong: var(--border-strong-dark);
+      --btn-primary-bg: var(--btn-primary-bg-dark);
+      --btn-primary-fg: var(--btn-primary-fg-dark);
+      --btn-primary-hover: var(--btn-primary-hover-dark);
+      --accent: var(--accent-dark);
+      --accent-strong: var(--accent-strong-dark);
+      --accent-subtle: var(--accent-subtle-dark);
+      --accent-border: var(--accent-border-dark);
+      --accent-glow: var(--accent-glow-dark);
+      --grid-line: var(--grid-line-dark);
+      --spotlight: var(--spotlight-dark);
+      --status-active: var(--status-active-dark);
+      --selection-bg: var(--selection-bg-dark);
+      --scrollbar-track: var(--scrollbar-track-dark);
+      --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg-canvas: var(--canvas-dark);
+    --bg-surface: var(--surface-dark);
+    --bg-surface-elevated: var(--surface-elevated-dark);
+    --bg-surface-subtle: var(--surface-subtle-dark);
+    --bg-surface-hover: var(--surface-hover-dark);
+    --bg-nav: var(--nav-bg-dark);
+    --fg-primary: var(--fg-primary-dark);
+    --fg-secondary: var(--fg-secondary-dark);
+    --fg-muted: var(--fg-muted-dark);
+    --fg-subtle: var(--fg-subtle-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --border-strong: var(--border-strong-dark);
+    --btn-primary-bg: var(--btn-primary-bg-dark);
+    --btn-primary-fg: var(--btn-primary-fg-dark);
+    --btn-primary-hover: var(--btn-primary-hover-dark);
+    --accent: var(--accent-dark);
+    --accent-strong: var(--accent-strong-dark);
+    --accent-subtle: var(--accent-subtle-dark);
+    --accent-border: var(--accent-border-dark);
+    --accent-glow: var(--accent-glow-dark);
+    --grid-line: var(--grid-line-dark);
+    --spotlight: var(--spotlight-dark);
+    --status-active: var(--status-active-dark);
+    --selection-bg: var(--selection-bg-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+/* Modern light-dark() resolution (automatically follows computed color-scheme) */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+    --bg-surface: light-dark(var(--surface-light), var(--surface-dark));
+    --bg-surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --bg-surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --bg-surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+    --bg-nav: light-dark(var(--nav-bg-light), var(--nav-bg-dark));
+    --fg-primary: light-dark(var(--fg-primary-light), var(--fg-primary-dark));
+    --fg-secondary: light-dark(var(--fg-secondary-light), var(--fg-secondary-dark));
+    --fg-muted: light-dark(var(--fg-muted-light), var(--fg-muted-dark));
+    --fg-subtle: light-dark(var(--fg-subtle-light), var(--fg-subtle-dark));
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --btn-primary-bg: light-dark(var(--btn-primary-bg-light), var(--btn-primary-bg-dark));
+    --btn-primary-fg: light-dark(var(--btn-primary-fg-light), var(--btn-primary-fg-dark));
+    --btn-primary-hover: light-dark(var(--btn-primary-hover-light), var(--btn-primary-hover-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
+    --accent-subtle: light-dark(var(--accent-subtle-light), var(--accent-subtle-dark));
+    --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+    --accent-glow: light-dark(var(--accent-glow-light), var(--accent-glow-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --spotlight: light-dark(var(--spotlight-light), var(--spotlight-dark));
+    --status-active: light-dark(var(--status-active-light), var(--status-active-dark));
+    --selection-bg: light-dark(var(--selection-bg-light), var(--selection-bg-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+/* CSS-driven theme toggle icon visibility (no JS mismatch on load) */
+.theme-show-when-dark {
+  display: none;
+}
+
+.theme-show-when-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-dark {
+    display: inline-flex;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-dark {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-light {
+  display: none;
+}
+
+/* ==========================================================================
+   Base Document Styles
+   ========================================================================== */
+
 @layer base {
   html {
-    scroll-behavior: smooth;
-    color-scheme: dark;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
   }
-  
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    background-color: #05070d;
-    color: #f8fafc;
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--fg-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-/* Custom animations for enhanced modern effects */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(0.5deg); }
+/* Legacy scrollbar fallback only where scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.05); }
+/* ==========================================================================
+   Precision Blueprint Architectural Surfaces & Horizon Wash
+   ========================================================================== */
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 12%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 12%, transparent 82%);
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
-}
-
-@keyframes flightPulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.08); opacity: 1; }
-}
-
-.animate-shimmer {
-  animation: shimmer 2.5s infinite;
-}
-
-.animate-flight-pulse {
-  animation: flightPulse 3s ease-in-out infinite;
-}
-
-/* Modern Gradient Text Utilities */
-.text-gradient-silver {
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-sky {
-  background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-blue {
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-accent {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Modern Glassmorphic Surfaces */
-.glass-panel {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.03) 50%,
-    rgba(255, 255, 255, 0.06) 100%
+.blueprint-horizon {
+  background: radial-gradient(
+    ellipse 62% 48% at 50% -10%,
+    var(--accent-glow),
+    transparent 72%
   );
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.glass-panel-airline {
-  background: linear-gradient(
-    135deg,
-    rgba(14, 165, 233, 0.12) 0%,
-    rgba(30, 58, 138, 0.08) 50%,
-    rgba(15, 23, 42, 0.4) 100%
+.spotlight-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.spotlight-card:hover {
+  border-color: var(--accent-border);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight),
+    transparent 65%
   );
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  box-shadow: 0 20px 50px -15px rgba(2, 132, 199, 0.25),
-    inset 0 1px 1px rgba(255, 255, 255, 0.3),
-    inset 0 0 24px rgba(14, 165, 233, 0.08);
+  transition: opacity 0.25s ease;
 }
 
-.glass-pill {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.spotlight-card:hover::before {
+  opacity: 1;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* ==========================================================================
+   Brand Interlock Micro-Animation (Opt-in for Reduced Motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aaInterlockLeft {
+    0% {
+      transform: translate3d(-2.5px, 1.5px, 0);
+      opacity: 0.25;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes aaInterlockRight {
+    0% {
+      transform: translate3d(2.5px, -1.5px, 0);
+      opacity: 0.25;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  .aa-logo-animated .aa-left {
+    animation: aaInterlockLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .aa-logo-animated .aa-right {
+    animation: aaInterlockRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+
+  .aa-logo-interactive .aa-left,
+  .aa-logo-interactive .aa-right {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aa-logo-interactive:hover .aa-left {
+    transform: translate3d(-0.9px, 0, 0);
+  }
+
+  .aa-logo-interactive:hover .aa-right {
+    transform: translate3d(0.9px, 0, 0);
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(5, 7, 13, 0.8);
+/* ==========================================================================
+   Cross-Browser Smooth Animated Experience Accordions
+   ========================================================================== */
+
+.exp-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 9999px;
+.exp-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.32);
+.exp-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
+.exp-accordion-content {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.exp-accordion-panel[data-open="true"] .exp-accordion-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exp-deliverable-item {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.exp-accordion-panel[data-open="true"] .exp-deliverable-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exp-chevron {
+  transform: rotate(-90deg);
+}
+
+.exp-chevron[data-open="true"] {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exp-accordion-panel {
+    transition:
+      grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.36s allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  .exp-accordion-content {
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+  }
+
+  .exp-accordion-panel[data-open="false"] .exp-accordion-content {
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.2s ease-out;
+  }
+
+  .exp-deliverable-item {
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease;
+    transition-delay: var(--stagger-delay, 0ms);
+  }
+
+  .exp-accordion-panel[data-open="false"] .exp-deliverable-item {
+    transition-delay: 0ms;
+    transition-duration: 0.14s;
+  }
+
+  .exp-chevron {
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease;
+  }
+}
+
+/* ==========================================================================
+   Native <dialog> Command Palette (⌘K)
+   ========================================================================== */
+
+dialog.cmd-dialog {
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.875rem;
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  width: min(92vw, 36rem);
+  max-height: min(76vh, 34rem);
+  margin: min(14vh, 7.5rem) auto auto;
+  overflow: hidden;
+  box-shadow: 0 24px 70px -16px rgba(0, 0, 0, 0.45);
+}
+
+dialog.cmd-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.cmd-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cmd-dialog::backdrop {
+  background-color: rgba(10, 10, 11, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cmd-dialog {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.16s ease-out,
+      overlay 0.16s allow-discrete,
+      display 0.16s allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.cmd-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.cmd-dialog[open] {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.985);
+    }
+  }
+
+  dialog.cmd-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.16s ease-out,
+      overlay 0.16s allow-discrete,
+      display 0.16s allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.cmd-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.cmd-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0a0a0b !important;
+  }
+
+  .blueprint-grid,
+  .blueprint-horizon {
+    display: none !important;
+  }
+
+  .exp-accordion-panel {
+    grid-template-rows: 1fr !important;
+    visibility: visible !important;
+  }
+
+  .exp-accordion-content,
+  .exp-deliverable-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none">
+  <g transform="translate(4, 6) scale(0.8125)">
+  <path fill="#FAFAFA" d="M 14.7 13 L 20.3 13 L 25.97 34 L 20.37 34 L 17.5 23.37 L 14.63 34 L 9.03 34 Z"/>
+  <path fill="#FAFAFA" d="M 7.95 38 L 27.05 38 L 30.56 51 L 24.96 51 L 22.85 43.2 L 12.15 43.2 L 10.04 51 L 4.44 51 Z"/>
+  <path fill="#FAFAFA" d="M 43.7 13 L 49.3 13 L 54.97 34 L 49.37 34 L 46.5 23.37 L 43.63 34 L 38.03 34 Z"/>
+  <path fill="#FAFAFA" d="M 36.95 38 L 56.05 38 L 59.56 51 L 53.96 51 L 51.85 43.2 L 41.15 43.2 L 39.04 51 L 33.44 51 Z"/>
+  </g>
+  <line x1="72" y1="16" x2="72" y2="48" stroke="#FAFAFA" stroke-opacity="0.18" stroke-width="1.25"/>
+  <text x="88" y="39" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="25" font-weight="600" letter-spacing="-0.03em">Alan Anaya</text>
+</svg>

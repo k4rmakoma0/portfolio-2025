@@ -2,14 +2,58 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var savedScheme = localStorage.getItem("color-scheme");
+        if (savedScheme === "dark" || savedScheme === "light") {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+      } catch (e) {}
+    </script>
+
+    <title>Alan Anaya — Senior iOS &amp; Android Mobile Software Engineer</title>
     <meta
       name="description"
-      content="Alan Anaya - Senior iOS & Mobile Software Engineer at Luxoft, developing iOS applications for United Airlines. Specialist in Swift, SwiftUI, UIKit, Kotlin, and clean architecture."
+      content="Alan Anaya — Senior iOS & Android Mobile Software Engineer at Luxoft, engineering enterprise iOS applications for United Airlines. Specialist in Swift, SwiftUI, UIKit, Kotlin, and clean mobile architecture."
     />
-    <meta name="theme-color" content="#05070d" />
-    <title>Alan Anaya | Senior iOS Developer · Luxoft (United Airlines)</title>
+
+    <!-- Adaptive Brand Icons (AA · Precision Interlock) -->
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Adaptive Browser Chrome Theme Colors -->
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph & Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alananaya.dev/" />
+    <meta property="og:title" content="Alan Anaya — Senior iOS & Android Mobile Software Engineer" />
+    <meta
+      property="og:description"
+      content="Over a decade of experience crafting high-precision native iOS and Android applications at scale."
+    />
+    <meta property="og:image" content="https://alananaya.dev/og-image-dark.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alan Anaya — Senior iOS & Android Mobile Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Senior iOS & Android Mobile Software Engineer. Swift, SwiftUI, UIKit, Kotlin, and clean architecture."
+    />
+    <meta name="twitter:image" content="https://alananaya.dev/og-image-dark.png" />
+
+    <!-- Typography: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

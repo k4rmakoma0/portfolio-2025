@@ -1,457 +1,567 @@
-import React, { useState } from "react";
-import {
-  Briefcase,
-  MapPin,
-  Calendar,
-  Plane,
-  Building2,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2,
-  GraduationCap,
-  Layers,
-  Radio,
-  Compass,
-} from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { ChevronDown, MapPin, GraduationCap } from "lucide-react";
+
+const experiences = [
+  {
+    id: "luxoft-united",
+    category: "aviation",
+    title: "Senior iOS Developer",
+    company: "Luxoft",
+    client: "United Airlines",
+    location: "Remote · US Timezone",
+    period: "2025 — PRESENT",
+    fullPeriod: "March 2025 — Present",
+    isCurrent: true,
+    tagline: "Enterprise iOS feature delivery & UIKit-to-SwiftUI modernization",
+    description:
+      "Contributing as a Senior iOS Developer at Luxoft for United Airlines, focusing on native feature development, legacy code modernization, and reliable mobile releases within a global cross-functional engineering team.",
+    deliverables: [
+      {
+        title: "Native iOS Feature Delivery",
+        detail:
+          "Designed and built new modules for United Airlines' iOS applications using Swift, SwiftUI, and UIKit with consistent native interaction standards.",
+      },
+      {
+        title: "Legacy Refactoring & Modernization",
+        detail:
+          "Refactored legacy UIKit code into modular Swift and SwiftUI patterns, improving readability, testability, and long-term maintainability.",
+      },
+      {
+        title: "CI/CD & Release Automation",
+        detail:
+          "Streamlined build and test distribution pipelines with Fastlane and GitHub Actions to accelerate release cycles.",
+      },
+      {
+        title: "API Integration & Quality Mentorship",
+        detail:
+          "Partnered closely with backend engineers and QA on REST API integrations, architectural reviews, pull requests, and mentoring.",
+      },
+    ],
+    technologies: [
+      "Swift",
+      "SwiftUI",
+      "UIKit",
+      "Modular SPM",
+      "REST APIs",
+      "Fastlane",
+      "GitHub Actions",
+      "XCTest",
+    ],
+  },
+  {
+    id: "globant",
+    category: "fintech",
+    title: "iOS Mobile Developer & Tech Lead",
+    company: "Globant",
+    client: "Citibanamex · BAZ SuperApp · AI Mental Health Startup",
+    location: "Zapopan, MX",
+    period: "2021 — 2025",
+    fullPeriod: "November 2021 — March 2025",
+    isCurrent: false,
+    tagline:
+      "High-scale FinTech mobile platforms, AI integrations & performance tuning",
+    description:
+      "Served as iOS engineer and tech lead on large-scale banking, super-app commerce, and AI initiatives serving millions of daily active users.",
+    deliverables: [
+      {
+        title: "BAZ SuperApp 'My Purchases' Module",
+        detail:
+          "Led end-to-end iOS engineering of the high-traffic commerce module serving millions of active users in Mexico with instant payment verification.",
+      },
+      {
+        title: "Citibanamex Mobile Banking Rebranding",
+        detail:
+          "Contributed to the flagship mobile banking iOS app, driving technical migration and UI rebranding to Banamex under strict financial security requirements.",
+      },
+      {
+        title: "AI Mental Health App Tech Leadership",
+        detail:
+          "Acted as iOS Tech Lead for a Toronto-based mental health platform, integrating ChatGPT APIs for real-time personalized conversational support.",
+      },
+      {
+        title: "Measured Performance Optimization",
+        detail:
+          "Reduced RAM footprint by 30% and peak CPU spikes by up to 90% through architectural refactoring, Instruments profiling, and reactive data binding.",
+      },
+    ],
+    technologies: [
+      "Swift",
+      "SwiftUI",
+      "UIKit",
+      "MVVM-C",
+      "Combine",
+      "Instruments",
+      "ChatGPT API",
+      "Unit Testing",
+    ],
+  },
+  {
+    id: "freelance",
+    category: "products",
+    title: "Senior Web & Mobile Solutions Engineer",
+    company: "Independent Consultant",
+    client: null,
+    location: "Remote",
+    period: "2015 — PRESENT",
+    fullPeriod: "June 2015 — Present",
+    isCurrent: false,
+    tagline: "End-to-end native, cross-platform & full-stack product delivery",
+    description:
+      "Shipping full-lifecycle mobile and web products for international startups and independent releases from architecture to App Store and Google Play launch.",
+    deliverables: [
+      {
+        title: "Published Consumer Apps (iOS & Android)",
+        detail:
+          "Engineered and shipped WiseSpend, PhoneTrackr, ToPoLi, and VenueVent across the Apple App Store and Google Play with native mobile UX and local/cloud persistence.",
+      },
+      {
+        title: "Native iOS, Android & Cross-Platform Delivery",
+        detail:
+          "Built native iOS (Swift/SwiftUI/Obj-C), native Android (Kotlin/Jetpack Compose), Flutter, and React Native products tailored to performance and product goals.",
+      },
+      {
+        title: "Full-Stack Web & Automation",
+        detail:
+          "Delivered responsive React, Next.js, and TypeScript applications backed by Node.js services and Python workflow automation.",
+      },
+    ],
+    technologies: [
+      "Swift",
+      "SwiftUI",
+      "Kotlin",
+      "Jetpack Compose",
+      "Android",
+      "Flutter",
+      "React",
+      "Next.js",
+      "Node.js",
+      "TypeScript",
+    ],
+  },
+  {
+    id: "oomovil",
+    category: "products",
+    title: "Full Stack & Mobile Developer",
+    company: "oOMovil",
+    client: null,
+    location: "Guadalajara, MX",
+    period: "2020 — 2021",
+    fullPeriod: "November 2020 — November 2021",
+    isCurrent: false,
+    tagline: "MERN web platforms & Objective-C to Swift migration",
+    description:
+      "Engineered full-stack web and mobile products for commercial clients while modernizing legacy iOS codebases.",
+    deliverables: [
+      {
+        title: "Full-Stack MERN Architecture",
+        detail:
+          "Architected and shipped responsive web platforms with MongoDB, Express, React, Node.js, and structured REST APIs.",
+      },
+      {
+        title: "iOS Legacy Modernization",
+        detail:
+          "Migrated legacy Objective-C modules into clean Swift components, significantly improving launch stability and maintainability.",
+      },
+    ],
+    technologies: [
+      "Swift",
+      "Objective-C",
+      "React Native",
+      "React",
+      "Node.js",
+      "MongoDB",
+      "MySQL",
+    ],
+  },
+  {
+    id: "ibm",
+    category: "systems",
+    title: "IT Specialist",
+    company: "IBM",
+    client: null,
+    location: "El Salto, Jalisco, MX",
+    period: "2016 — 2019",
+    fullPeriod: "October 2016 — May 2019",
+    isCurrent: false,
+    tagline: "Enterprise private cloud infrastructure & internal tooling",
+    description:
+      "Managed mission-critical server infrastructure and built internal automation tools supporting Fortune 500 enterprise accounts.",
+    deliverables: [
+      {
+        title: "Enterprise Systems Administration",
+        detail:
+          "Administered AIX, Linux, and Windows Server environments supporting high-availability enterprise workloads.",
+      },
+      {
+        title: "Team Tracking Tool (TTT)",
+        detail:
+          "Engineered the internal 'TTT' ticketing and productivity suite, accelerating ticket turnaround across global client accounts.",
+      },
+      {
+        title: "Infrastructure Automation",
+        detail:
+          "Automated OS provisioning and maintenance routines via Shell scripts across IBM private cloud VPS templates.",
+      },
+    ],
+    technologies: [
+      "Linux",
+      "AIX",
+      "Windows Server",
+      "VMware",
+      "AWS",
+      "Bash & Shell",
+    ],
+  },
+  {
+    id: "hpe",
+    category: "systems",
+    title: "ABAP Developer & Business Analyst Intern",
+    company: "Hewlett Packard Enterprise (HPE)",
+    client: null,
+    location: "Guadalajara, MX",
+    period: "2016",
+    fullPeriod: "February 2016 — October 2016",
+    isCurrent: false,
+    tagline: "SAP R/3 Sales & Distribution custom ABAP enhancements",
+    description:
+      "Focused on the SAP R/3 Sales and Distribution (SD) enterprise module, delivering custom ABAP reports and order-processing enhancements.",
+    deliverables: [
+      {
+        title: "ABAP Development & Reporting",
+        detail:
+          "Designed and deployed custom ABAP reports and functional enhancements that streamlined corporate order workflows.",
+      },
+    ],
+    technologies: ["SAP R/3", "ABAP", "Sales & Distribution", "SQL"],
+  },
+];
+
+const filterTabs = [
+  { id: "all", label: "All", count: experiences.length },
+  { id: "aviation", label: "Aviation", count: 1 },
+  { id: "fintech", label: "FinTech", count: 1 },
+  { id: "other", label: "Product & Systems", count: 4 },
+];
 
 export default function ExperienceSection() {
   const [filter, setFilter] = useState("all");
+  const [openIds, setOpenIds] = useState(() => new Set(["luxoft-united"]));
 
-  const experiences = [
-    {
-      id: "luxoft-united",
-      category: "aviation",
-      title: "Senior iOS Developer",
-      company: "Luxoft",
-      client: "United Airlines",
-      location: "Remote (US Timezone)",
-      period: "March 2025 - Present",
-      isCurrent: true,
-      tagline: "Enterprise iOS Application Development & Feature Delivery",
-      description:
-        "Contributing as a Senior iOS Developer at Luxoft for United Airlines, focusing on feature development, code modernization, and delivering reliable mobile experiences. Collaborating within a global cross-functional agile team to implement user-facing capabilities, refactor existing codebases, and optimize development workflows.",
-      detailedAccomplishments: [
-        {
-          title: "Native iOS Feature Implementation",
-          detail:
-            "Designed and built new modules for United Airlines' iOS applications using Swift, SwiftUI, and UIKit, ensuring intuitive interactions and consistent UI standards.",
-        },
-        {
-          title: "Legacy Code Refactoring & Modernization",
-          detail:
-            "Refactored existing UIKit code into clean, modern Swift and SwiftUI patterns, improving code readability, modularity, and overall maintainability.",
-        },
-        {
-          title: "CI/CD & Release Automation",
-          detail:
-            "Collaborated on streamlining deployment pipelines using Fastlane and GitHub Actions, speeding up test distribution and app release cycles.",
-        },
-        {
-          title: "API Integration & Cross-Team Collaboration",
-          detail:
-            "Partnered directly with backend engineers and QA teams to integrate REST APIs smoothly, handle edge cases, and maintain app stability.",
-        },
-        {
-          title: "Code Quality & Mentorship",
-          detail:
-            "Participated actively in architectural discussions, thorough pull request reviews, and mentoring fellow developers on modern iOS practices.",
-        },
-      ],
-      technologies: [
-        "Swift",
-        "SwiftUI",
-        "UIKit",
-        "iOS",
-        "Architecture",
-        "REST APIs",
-        "CI/CD",
-        "Fastlane",
-        "XCTest",
-        "Git",
-      ],
-    },
-    {
-      id: "globant",
-      category: "fintech",
-      title: "iOS Mobile Developer & Tech Lead",
-      company: "Globant",
-      client: "Citibanamex, BAZ SuperApp & Mental Health Startup",
-      location: "Zapopan, Mexico",
-      period: "November 2021 - March 2025",
-      isCurrent: false,
-      tagline: "Large-Scale FinTech Mobile Platforms & AI Integrations",
-      description:
-        "Served as an iOS engineer and tech lead on large-scale mobile initiatives, delivering high-performance applications with modern architectures for millions of active daily users.",
-      detailedAccomplishments: [
-        {
-          title: "BAZ SuperApp 'My Purchases' Module",
-          detail:
-            "Led the end-to-end iOS development of the high-traffic 'My Purchases' commerce module, serving millions of active users daily in Mexico with instant payment verification.",
-        },
-        {
-          title: "Citibanamex Mobile Banking Rebranding",
-          detail:
-            "Contributed to Citibanamex’s flagship mobile banking iOS application, driving the technical migration and UI rebranding to Banamex with strict financial security standards.",
-        },
-        {
-          title: "AI Mental Health App Tech Leadership",
-          detail:
-            "Served as iOS Tech Lead for a Toronto-based mental health platform, integrating ChatGPT APIs for real-time personalized conversational support.",
-        },
-        {
-          title: "Architecture & Performance Optimization",
-          detail:
-            "Achieved a 30% reduction in RAM consumption and up to 90% reduction in peak CPU spikes through strategic architecture refactoring and reactive data binding.",
-        },
-      ],
-      technologies: [
-        "Swift",
-        "SwiftUI",
-        "UIKit",
-        "MVVM-C",
-        "Combine",
-        "ChatGPT API",
-        "Instruments",
-        "Unit Testing",
-        "SCRUM",
-      ],
-    },
-    {
-      id: "freelance",
-      category: "consumer",
-      title: "Senior Web & Mobile Solutions Engineer",
-      company: "Self-Employed / Independent Consultant",
-      location: "Remote",
-      period: "June 2015 - Present",
-      isCurrent: false,
-      tagline: "End-to-End Product Engineering & Native/Cross-Platform Apps",
-      description:
-        "Building and shipping full-lifecycle mobile and web products for diverse international startups and clients, driving technical roadmaps from conception to store releases.",
-      detailedAccomplishments: [
-        {
-          title: "Published Mobile Applications",
-          detail:
-            "Created and shipped PhoneTrackr, ToPoLi, and VenueVent across the Apple App Store and Google Play, implementing modern design patterns and automated cloud sync.",
-        },
-        {
-          title: "Cross-Platform & Native Versatility",
-          detail:
-            "Delivered native iOS (Swift/SwiftUI/Obj-C), Android (Kotlin), and hybrid apps (Flutter, React Native) tailored to client budgets and speed-to-market targets.",
-        },
-        {
-          title: "Full-Stack Web & Automation",
-          detail:
-            "Built responsive web applications with React, Next.js, and TypeScript, backed by Node.js and automated Python workflow scripts.",
-        },
-      ],
-      technologies: [
-        "Swift",
-        "SwiftUI",
-        "Kotlin",
-        "Flutter",
-        "React",
-        "Next.js",
-        "Node.js",
-        "TypeScript",
-        "Python",
-      ],
-    },
-    {
-      id: "oomovil",
-      category: "consumer",
-      title: "Full Stack Developer",
-      company: "oOMovil",
-      location: "Guadalajara, Mexico",
-      period: "November 2020 - November 2021",
-      isCurrent: false,
-      tagline: "Mobile & MERN Stack Product Engineering",
-      description:
-        "Delivered full-stack web and mobile systems for commercial clients, modernizing legacy mobile apps while building greenfield platforms.",
-      detailedAccomplishments: [
-        {
-          title: "Full Stack Architecture",
-          detail:
-            "Architected and deployed responsive MERN applications (MongoDB, Express, React, Node.js) paired with REST APIs.",
-        },
-        {
-          title: "iOS Legacy Modernization",
-          detail:
-            "Refactored legacy Objective-C code into modern Swift modules, drastically improving app maintainability and launch stability.",
-        },
-      ],
-      technologies: [
-        "React",
-        "Node.js",
-        "Swift",
-        "React Native",
-        "Objective-C",
-        "MongoDB",
-        "MySQL",
-      ],
-    },
-    {
-      id: "ibm",
-      category: "systems",
-      title: "IT Specialist",
-      company: "IBM",
-      location: "El Salto, Jalisco, Mexico",
-      period: "October 2016 - May 2019",
-      isCurrent: false,
-      tagline: "Enterprise Cloud Infrastructure & System Automation",
-      description:
-        "Managed enterprise-grade server infrastructure and built internal automation tools for Fortune 500 accounts across private cloud environments.",
-      detailedAccomplishments: [
-        {
-          title: "Enterprise Systems Administration",
-          detail:
-            "Administered AIX, Linux, and Windows Server infrastructure supporting high-availability enterprise services.",
-        },
-        {
-          title: "Team Tracking Tool (TTT)",
-          detail:
-            "Engineered the internal 'TTT' productivity and ticketing suite, significantly accelerating ticket turnaround for global client accounts.",
-        },
-        {
-          title: "Infrastructure Automation",
-          detail:
-            "Automated provisioning and maintenance routines using Shell scripts, standardizing OS templates across IBM private cloud VPS instances.",
-        },
-      ],
-      technologies: [
-        "AIX",
-        "Linux",
-        "Windows Server",
-        "VMware",
-        "AWS",
-        "Bash & Shell",
-        "System Automation",
-      ],
-    },
-    {
-      id: "hpe",
-      category: "systems",
-      title: "ABAP Developer & Business Analyst Intern",
-      company: "Hewlett Packard Enterprise (HPE)",
-      location: "Guadalajara, Mexico",
-      period: "February 2016 - October 2016",
-      isCurrent: false,
-      tagline: "SAP R/3 SD Module & Business Process Optimization",
-      description:
-        "Specialized in the SAP R/3 Sales and Distribution (SD) enterprise module, authoring custom ABAP enhancements for corporate clients.",
-      detailedAccomplishments: [
-        {
-          title: "ABAP Development & Customization",
-          detail:
-            "Designed and deployed custom ABAP reports and functional enhancements streamlining corporate order processing.",
-        },
-      ],
-      technologies: [
-        "SAP R/3",
-        "ABAP",
-        "Sales & Distribution",
-        "SQL",
-        "Enterprise Workflows",
-      ],
-    },
-  ];
+  const filteredExperiences = useMemo(() => {
+    if (filter === "all") return experiences;
+    if (filter === "aviation") {
+      return experiences.filter((e) => e.category === "aviation");
+    }
+    if (filter === "fintech") {
+      return experiences.filter((e) => e.category === "fintech");
+    }
+    return experiences.filter(
+      (e) => e.category === "products" || e.category === "systems"
+    );
+  }, [filter]);
 
-  const filteredExperiences =
-    filter === "all"
-      ? experiences
-      : filter === "aviation"
-      ? experiences.filter((e) => e.category === "aviation")
-      : filter === "fintech"
-      ? experiences.filter((e) => e.category === "fintech")
-      : experiences.filter((e) => e.category === "systems" || e.category === "consumer");
+  const allExpanded =
+    filteredExperiences.length > 0 &&
+    filteredExperiences.every((exp) => openIds.has(exp.id));
+
+  const toggleItem = (id) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  const handleFilterChange = (nextFilter) => {
+    setFilter(nextFilter);
+    if (nextFilter !== "all") {
+      const firstMatch = experiences.find((e) =>
+        nextFilter === "aviation"
+          ? e.category === "aviation"
+          : nextFilter === "fintech"
+          ? e.category === "fintech"
+          : e.category === "products" || e.category === "systems"
+      );
+      if (firstMatch) {
+        setOpenIds((prev) => {
+          const next = new Set(prev);
+          next.add(firstMatch.id);
+          return next;
+        });
+      }
+    }
+  };
+
+  const handleToggleAll = () => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (allExpanded) {
+        filteredExperiences.forEach((exp) => next.delete(exp.id));
+      } else {
+        filteredExperiences.forEach((exp) => next.add(exp.id));
+      }
+      return next;
+    });
+  };
 
   return (
-    <section id="experience" className="fade-in scroll-mt-28">
-      {/* Section Header */}
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs uppercase tracking-widest text-sky-300 mb-3 border border-sky-400/20">
-          <Briefcase className="w-3.5 h-3.5" />
-          <span>Track Record & Roles</span>
+    <section id="experience" className="scroll-mt-24">
+      {/* Architectural Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--border-hairline)] mb-8">
+        <div>
+          <span className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--accent)] mb-2">
+            02 // Experience
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--fg-primary)]">
+            Career Timeline
+          </h2>
         </div>
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-extralight text-white tracking-tight">
-          Professional <span className="font-normal text-gradient-sky">Experience</span>
-        </h2>
-        <p className="text-white/60 font-light mt-3 max-w-xl mx-auto text-sm sm:text-base">
-          From enterprise iOS software for United Airlines to high-scale financial apps and independent products.
+        <p className="text-sm text-[var(--fg-muted)] max-w-md sm:text-right">
+          Expand any entry to inspect key architectural deliverables and stack.
         </p>
-
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
-          {[
-            { id: "all", label: "All Experience", count: experiences.length },
-            { id: "aviation", label: "✈️ United Airlines (Luxoft)", count: 1 },
-            { id: "fintech", label: "💳 FinTech & Globant", count: 1 },
-            { id: "systems", label: "⚙️ Infrastructure & Products", count: 4 },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setFilter(tab.id)}
-              className={`px-4 py-2 rounded-full text-xs font-light transition-all duration-300 ${
-                filter === tab.id
-                  ? "bg-white text-black shadow-lg shadow-white/20 font-medium scale-105"
-                  : "glass-panel text-white/70 hover:text-white hover:bg-white/10"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Experience Cards Container */}
-      <div className="space-y-8 max-w-5xl mx-auto">
-        {filteredExperiences.map((exp, index) => {
-          const isAviation = exp.id === "luxoft-united";
+      {/* Controls Bar: Monochrome + Tech Blue Filters & Expand/Collapse All */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div
+          role="group"
+          aria-label="Filter experience by domain"
+          className="inline-flex flex-wrap items-center gap-1.5"
+        >
+          {filterTabs.map((tab) => {
+            const isActive = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => handleFilterChange(tab.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 border ${
+                  isActive
+                    ? "bg-[var(--accent-subtle)] border-[var(--accent-border)] text-[var(--fg-primary)]"
+                    : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    isActive ? "text-[var(--accent)]" : "text-[var(--fg-subtle)]"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleAll}
+          aria-expanded={allExpanded}
+          className="px-3 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--fg-muted)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors"
+        >
+          {allExpanded ? "Collapse all" : "Expand all"}
+        </button>
+      </div>
+
+      {/* Vertical Technical Timeline with Smooth Cross-Browser Accordions */}
+      <div className="relative pl-5 sm:pl-7 border-l border-[var(--border-hairline)] space-y-4">
+        {filteredExperiences.map((exp) => {
+          const isOpen = openIds.has(exp.id);
+          const panelId = `exp-panel-${exp.id}`;
+          const triggerId = `exp-trigger-${exp.id}`;
 
           return (
-            <div
-              key={exp.id}
-              className={`rounded-3xl transition-all duration-500 overflow-hidden ${
-                isAviation
-                  ? "glass-panel-airline p-7 sm:p-9 border-2 border-sky-400/40 shadow-2xl shadow-sky-950/60"
-                  : "glass-panel p-7 sm:p-8 hover:border-white/25"
-              }`}
-            >
-              {/* Top Banner / Badge Row */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {exp.isCurrent && (
-                    <span className="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-medium flex items-center gap-1.5 animate-pulse">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      Current Role
-                    </span>
-                  )}
-                  {isAviation && (
-                    <span className="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-400/40 text-sky-200 text-xs font-medium flex items-center gap-1.5">
-                      <Plane className="w-3.5 h-3.5 -rotate-45 text-sky-300" />
-                      Client: United Airlines
-                    </span>
-                  )}
-                  <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-light">
-                    {exp.company}
-                  </span>
-                </div>
+            <div key={exp.id} className="relative">
+              {/* Animated Timeline Node */}
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[25px] sm:-left-[33px] top-6 w-2.5 h-2.5 rounded-full border transition-all duration-300 ${
+                  isOpen
+                    ? "bg-[var(--accent)] border-[var(--accent)] shadow-[0_0_0_4px_var(--accent-subtle)]"
+                    : exp.isCurrent
+                    ? "bg-[var(--fg-primary)] border-[var(--fg-primary)]"
+                    : "bg-[var(--bg-canvas)] border-[var(--border-strong)]"
+                }`}
+              />
 
-                <div className="flex items-center gap-1 text-white/60 text-xs sm:text-sm font-mono">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>{exp.period}</span>
-                </div>
-              </div>
+              <article
+                className={`relative rounded-xl border bg-[var(--bg-surface)] transition-colors duration-300 overflow-hidden ${
+                  isOpen
+                    ? "border-[var(--accent-border)]"
+                    : "border-[var(--border-hairline)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {/* Surgical Tech Blue Active Left Bar */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-[var(--accent)] transition-opacity duration-300 ${
+                    isOpen ? "opacity-100" : "opacity-0"
+                  }`}
+                />
 
-              {/* Title & Organization Header */}
-              <div className="mb-4">
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-normal text-white">
-                  {exp.title}
-                </h3>
-                <p className="text-sm sm:text-base text-sky-300 font-light mt-1">
-                  {exp.tagline}
-                </p>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-white/60 font-light mt-2">
-                  <div className="flex items-center gap-1">
-                    <Building2 className="w-3.5 h-3.5" />
-                    <span>{exp.company}</span>
-                    {exp.client && <span>({exp.client})</span>}
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>{exp.location}</span>
-                  </div>
-                </div>
-              </div>
+                {/* Accessible Heading + Button Trigger */}
+                <h3>
+                  <button
+                    id={triggerId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleItem(exp.id)}
+                    className="w-full text-left p-5 sm:p-6 flex flex-col gap-2 hover:bg-[var(--bg-surface-subtle)] transition-colors"
+                  >
+                    <span className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
+                      <span className="flex items-start sm:items-center gap-2.5 min-w-0">
+                        <ChevronDown
+                          data-open={isOpen}
+                          className={`exp-chevron w-4 h-4 shrink-0 mt-0.5 sm:mt-0 ${
+                            isOpen
+                              ? "text-[var(--accent)]"
+                              : "text-[var(--fg-muted)]"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 min-w-0">
+                          <span className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[var(--fg-primary)]">
+                            {exp.title}
+                          </span>
+                          <span className="text-sm text-[var(--fg-muted)]">
+                            @{" "}
+                            <span className="text-[var(--fg-secondary)] font-medium">
+                              {exp.company}
+                            </span>
+                          </span>
+                          {exp.isCurrent && (
+                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-[var(--status-active)]"
+                                aria-hidden="true"
+                              />
+                              Current
+                            </span>
+                          )}
+                        </span>
+                      </span>
 
-              {/* Overview Description */}
-              <p className="text-white/85 text-sm sm:text-base font-light leading-relaxed mb-6">
-                {exp.description}
-              </p>
-
-              {/* Detailed Accomplishments */}
-              {exp.detailedAccomplishments && (
-                <div className="mb-6 pt-5 border-t border-white/10">
-                  <h4 className="text-xs uppercase tracking-widest text-white/50 font-mono mb-4">
-                    Key Technical Deliverables & Impact
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    {exp.detailedAccomplishments.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className={`p-3.5 rounded-2xl border transition-all ${
-                          isAviation
-                            ? "bg-sky-950/40 border-sky-400/20 hover:border-sky-400/40"
-                            : "bg-white/5 border-white/10 hover:bg-white/10"
+                      <span
+                        className={`pl-6 sm:pl-0 font-mono text-xs shrink-0 transition-colors ${
+                          isOpen
+                            ? "text-[var(--accent)]"
+                            : "text-[var(--fg-muted)]"
                         }`}
                       >
-                        <div className="flex items-start gap-2 mb-1">
-                          <CheckCircle2
-                            className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                              isAviation ? "text-sky-300" : "text-emerald-400"
-                            }`}
+                        {exp.period}
+                      </span>
+                    </span>
+
+                    <span className="pl-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs sm:text-sm text-[var(--fg-muted)] w-full">
+                      <span>{exp.tagline}</span>
+                      {exp.client && (
+                        <span className="font-mono text-[11px] text-[var(--fg-subtle)]">
+                          Client: {exp.client}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                </h3>
+
+                {/* Animated Accordion Body (Grid 0fr -> 1fr + Staggered Reveal) */}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  aria-hidden={!isOpen}
+                  data-open={isOpen}
+                  className="exp-accordion-panel"
+                >
+                  <div className="exp-accordion-inner">
+                    <div className="exp-accordion-content px-5 sm:px-6 pb-6 pt-4 border-t border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)]">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[var(--fg-subtle)] mb-4">
+                        <span>{exp.fullPeriod}</span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin
+                            className="w-3 h-3 text-[var(--accent)]"
+                            aria-hidden="true"
                           />
-                          <h5 className="text-sm font-medium text-white">{item.title}</h5>
-                        </div>
-                        <p className="text-xs text-white/70 font-light leading-relaxed pl-6">
-                          {item.detail}
-                        </p>
+                          {exp.location}
+                        </span>
                       </div>
-                    ))}
+
+                      <p className="text-sm text-[var(--fg-secondary)] leading-relaxed mb-5 max-w-3xl">
+                        {exp.description}
+                      </p>
+
+                      {/* Staggered Deliverables */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+                        {exp.deliverables.map((item, idx) => (
+                          <div
+                            key={item.title}
+                            style={{ "--stagger-delay": `${70 + idx * 45}ms` }}
+                            className="exp-deliverable-item p-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)]"
+                          >
+                            <div className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[var(--fg-primary)] mb-1">
+                              <span
+                                aria-hidden="true"
+                                className="w-1 h-1 rounded-full bg-[var(--accent)] shrink-0"
+                              />
+                              <span>{item.title}</span>
+                            </div>
+                            <p className="text-xs text-[var(--fg-muted)] leading-relaxed pl-3">
+                              {item.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Stack Tags */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[11px] text-[var(--fg-muted)]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              )}
-
-              {/* Tech Stack Badges */}
-              <div className="pt-4 border-t border-white/10">
-                <span className="text-[11px] uppercase tracking-wider text-white/50 block mb-2 font-mono">
-                  Technologies & Ecosystem
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {exp.technologies.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-light border ${
-                        isAviation
-                          ? "bg-sky-950/30 border-sky-400/30 text-sky-200"
-                          : "bg-white/5 border-white/10 text-white/70"
-                      }`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </article>
             </div>
           );
         })}
       </div>
 
-      {/* Modern Education Card */}
-      <div className="mt-14 max-w-5xl mx-auto glass-panel rounded-3xl p-8 sm:p-10 border border-white/10 relative overflow-hidden">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shadow-inner flex-shrink-0">
-            <GraduationCap className="w-8 h-8" />
+      {/* Compact Architectural Education Strip */}
+      <div className="mt-10 p-5 sm:p-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-9 h-9 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-subtle)] flex items-center justify-center text-[var(--accent)] shrink-0 mt-0.5">
+            <GraduationCap className="w-4 h-4" aria-hidden="true" />
           </div>
-          <div className="flex-1">
-            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-2">
-              <span className="text-xs font-mono uppercase tracking-widest text-indigo-300">
-                Academic Foundation
-              </span>
-              <span className="text-xs text-white/50 font-mono">August 2013 - July 2016</span>
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent)] mb-0.5">
+              Education
             </div>
-            <h4 className="text-xl sm:text-2xl font-normal text-white mb-1">
+            <div className="text-sm sm:text-base font-semibold text-[var(--fg-primary)]">
               B.S. in Computer Systems Engineering
-            </h4>
-            <p className="text-white/70 font-light text-sm mb-3">
-              Universidad del Valle de México (UVM), Zapopan Campus
-            </p>
-            <p className="text-white/60 text-xs font-light leading-relaxed max-w-3xl">
-              Specialized coursework in software architecture, operating systems, data structures, algorithm optimization, distributed computing, and relational database management systems.
-            </p>
+            </div>
+            <div className="text-xs text-[var(--fg-muted)] mt-0.5">
+              Universidad del Valle de México (UVM), Zapopan Campus · Software
+              Architecture, Operating Systems &amp; Distributed Computing
+            </div>
           </div>
         </div>
+        <span className="font-mono text-xs text-[var(--fg-muted)] shrink-0 sm:self-start">
+          2013 — 2016
+        </span>
       </div>
     </section>
   );
 }
-

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #0A0A0A; }
+    .fg { color: #FAFAFA; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #FAFAFA; }
+      .fg { color: #0A0A0A; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <g class="fg" transform="translate(8, 8) scale(0.75)">
+  <path fill="currentColor" d="M 29.90 9.50 L 34.10 9.50 L 43.46 27.50 L 39.26 27.50 L 32.00 13.54 L 24.74 27.50 L 20.54 27.50 Z"/>
+  <path fill="currentColor" d="M 28.28 20.70 L 35.72 20.70 L 37.28 23.70 L 26.72 23.70 Z"/>
+  <path fill="currentColor" d="M 16.90 34.50 L 21.10 34.50 L 30.46 52.50 L 26.26 52.50 L 19.00 38.54 L 11.74 52.50 L 7.54 52.50 Z"/>
+  <path fill="currentColor" d="M 15.28 45.70 L 22.72 45.70 L 24.28 48.70 L 13.72 48.70 Z"/>
+  <path fill="currentColor" d="M 42.90 34.50 L 47.10 34.50 L 56.46 52.50 L 52.26 52.50 L 45.00 38.54 L 37.74 52.50 L 33.54 52.50 Z"/>
+  <path fill="currentColor" d="M 41.28 45.70 L 48.72 45.70 L 50.28 48.70 L 39.72 48.70 Z"/>
+  </g>
+</svg>

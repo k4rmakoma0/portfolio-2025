@@ -7,7 +7,7 @@ import ContactSection from "./components/portfolio/ContactSection";
 
 export default function PortfolioPage() {
   return (
-    <div className="w-full max-w-7xl pt-20 pb-24 space-y-32 md:space-y-48">
+    <div className="w-full pt-10 sm:pt-16 pb-8 space-y-24 sm:space-y-32">
       <HeroSection />
       <AboutSection />
       <ExperienceSection />

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #0A0A0A; }
+    .fg { color: #FAFAFA; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #FAFAFA; }
+      .fg { color: #0A0A0A; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <g class="fg" transform="translate(8, 8) scale(0.75)">
+  <path fill="currentColor" d="M 18.9 12 L 25.1 12 L 30.7 28 L 27.6 36.86 L 22 20.86 L 11.1 52 L 4.9 52 Z"/>
+  <path fill="currentColor" d="M 36.4 44.29 L 39.1 52 L 33.7 52 Z"/>
+  <path fill="currentColor" d="M 15.65 39 L 26.85 39 L 25.28 43.5 L 14.08 43.5 Z"/>
+  <path fill="currentColor" d="M 38.9 12 L 45.1 12 L 59.1 52 L 52.9 52 L 42 20.86 L 31.1 52 L 24.9 52 Z"/>
+  <path fill="currentColor" d="M 35.65 39 L 48.35 39 L 49.92 43.5 L 34.08 43.5 Z"/>
+  </g>
+</svg>

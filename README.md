@@ -36,7 +36,7 @@ Currently developing enterprise iOS software at **Luxoft** for **United Airlines
 Clone the repo and install dependencies:
 
 ```bash
-git clone https://github.com/alanXdev0/portfolio-2025.git
+git clone https://github.com/k4rmakoma0/portfolio-2025.git
 cd portfolio-2025
 npm install
 ```
@@ -78,9 +78,9 @@ src/
 
 ## 📬 Contact
 
-- ✉️ Email: me@alananaya.dev
-- 💼 LinkedIn: https://linkedin.com/in/alanxdev
-- 🐙 GitHub: https://github.com/alanXdev0
+- ✉️ Email: hello@alananaya.dev
+- 💼 LinkedIn: https://www.linkedin.com/in/alananaya/
+- 🐙 GitHub: https://github.com/k4rmakoma0
 
 ---
 

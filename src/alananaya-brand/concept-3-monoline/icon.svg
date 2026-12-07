@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Concept 3: SF Monoline Continuous AA -->
+  <path stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="
+    M 8 48 L 20 16 L 32 48 L 44 16 L 56 48
+  "/>
+  <line x1="14.5" y1="37" x2="25.5" y2="37" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="38.5" y1="37" x2="49.5" y2="37" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+</svg>

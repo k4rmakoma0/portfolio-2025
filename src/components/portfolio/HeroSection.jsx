@@ -1,185 +1,183 @@
-import React, { useState, useEffect } from "react";
-import {
-  Download,
-  ChevronDown,
-  Plane,
-  Sparkles,
-  ShieldCheck,
-  Smartphone,
-  ExternalLink,
-  ArrowRight,
-} from "lucide-react";
+import React from "react";
+import { Download, ArrowUpRight, ArrowRight, Terminal } from "lucide-react";
 import ProfilePic from "../../assets/img/profile.jpg";
+import { AALogo } from "../brand/AALogo";
+import SpotlightCard from "../ui/SpotlightCard";
+import { usePortfolioActions } from "../../context/PortfolioContext";
+import { useGuadalajaraTime } from "../../hooks/useGuadalajaraTime";
+
+const metrics = [
+  { value: "10+ yrs", label: "Mobile & Systems Engineering" },
+  { value: "iOS & Android", label: "Swift, SwiftUI, UIKit & Kotlin" },
+  { value: "Millions", label: "Users in Aviation & FinTech" },
+  { value: "−30% / −90%", label: "Measured RAM & Peak CPU Gains" },
+];
 
 export default function HeroSection() {
-  const [showContent, setShowContent] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShowContent(true), 150);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleDownload = async () => {
-    const file = await import("../../assets/files/Alan_Anaya_CV.pdf");
-    window.open(file.default, "_blank");
-  };
+  const { downloadCV, openCommandPalette, shortcutLabel } = usePortfolioActions();
+  const gdlTime = useGuadalajaraTime();
 
   return (
-    <section
-      id="hero"
-      className="min-h-[92vh] flex flex-col justify-center items-center relative pt-8 pb-16"
-    >
-      <div
-        className={`w-full max-w-4xl text-center transition-all duration-1000 ease-out ${
-          showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        {/* Current Role Spotlight Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel-airline border border-sky-400/40 shadow-xl shadow-sky-950/50 text-xs sm:text-sm text-sky-100 mb-8 animate-flight-pulse">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
-          </span>
-          <span className="font-medium text-white flex items-center gap-1.5">
-            Senior iOS Developer @ Luxoft
-          </span>
-          <span className="text-sky-300/40">•</span>
-          <span className="flex items-center gap-1.5 font-light text-sky-200">
-            <Plane className="w-3.5 h-3.5 -rotate-45 text-sky-300" />
-            Engineering for <strong className="font-semibold text-white">United Airlines</strong>
-          </span>
-        </div>
-
-        {/* Profile Avatar with Ambient Glowing Halo */}
-        <div className="relative w-32 h-32 md:w-36 md:h-36 mx-auto mb-8 group">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-500 blur-md opacity-60 group-hover:opacity-100 group-hover:blur-lg transition-all duration-500" />
-          <div className="relative w-full h-full rounded-full p-[2px] bg-gradient-to-tr from-sky-400 via-white/50 to-indigo-400 overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-105">
-            <img
-              src={ProfilePic}
-              alt="Portrait of Alan Anaya"
-              className="w-full h-full object-cover rounded-full"
-              loading="lazy"
+    <section id="hero" className="scroll-mt-24">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Left Column: Primary Identity & Narrative */}
+        <div className="lg:col-span-7 flex flex-col justify-between pt-2">
+          {/* Status Eyebrow */}
+          <div className="inline-flex items-center gap-2.5 self-start px-3 py-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] text-xs font-mono text-[var(--fg-secondary)] mb-7">
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-[var(--status-active)] shrink-0"
+              aria-hidden="true"
             />
-          </div>
-          <div className="absolute -bottom-2 right-0 bg-[#0c1427] border border-sky-400/40 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-sky-200 shadow-lg flex items-center gap-1">
-            <Plane className="w-3 h-3 text-sky-400" />
-            <span>Senior iOS</span>
-          </div>
-        </div>
-
-        {/* Name and Modern Headline */}
-        <h1 className="text-5xl sm:text-7xl md:text-8xl font-extralight text-white tracking-tight mb-3">
-          Alan <span className="font-normal text-gradient-sky">Anaya</span>
-        </h1>
-
-        <p className="text-base sm:text-lg md:text-xl text-sky-200/80 font-light mb-6 uppercase tracking-[0.25em]">
-          Senior iOS & Mobile Software Engineer
-        </p>
-
-        {/* Value Proposition Glass Card */}
-        <div className="glass-panel rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto mb-8 border border-white/15 shadow-2xl">
-          <p className="text-base sm:text-lg text-white/90 leading-relaxed font-light">
-            Senior iOS Developer with over a decade of experience crafting high-quality mobile applications.
-            Currently at{" "}
-            <span className="text-white font-medium underline decoration-sky-400/50 underline-offset-4">
-              Luxoft
+            <span className="text-[var(--fg-primary)] font-medium">
+              Senior iOS @ Luxoft
             </span>
-            , developing enterprise iOS software for{" "}
-            <span className="text-white font-medium underline decoration-sky-400/50 underline-offset-4">
-              United Airlines
-            </span>{" "}
-            using Swift, SwiftUI, and UIKit within a collaborative global engineering team.
+            <span className="text-[var(--fg-subtle)]">/</span>
+            <span className="text-[var(--accent)] font-medium">United Airlines</span>
+          </div>
+
+          {/* Display Heading */}
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-[-0.035em] leading-[1.05] text-[var(--fg-primary)] mb-5">
+            Alan Anaya
+          </h1>
+
+          <p className="text-lg sm:text-xl font-medium tracking-[-0.015em] text-[var(--fg-secondary)] leading-snug mb-5 max-w-xl">
+            Senior iOS &amp; Android Software Engineer building resilient,
+            high-precision native mobile applications at scale.
           </p>
-        </div>
 
-        {/* Action CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-14">
+          <p className="text-sm sm:text-[15px] text-[var(--fg-muted)] leading-relaxed max-w-xl mb-8">
+            Over a decade crafting production mobile software across aviation,
+            banking, and consumer products. Focused on native iOS (Swift,
+            SwiftUI, UIKit) and Android (Kotlin) architecture, performance
+            profiling, and maintainable modular systems.
+          </p>
+
+          {/* Primary Actions */}
+          <div className="flex flex-wrap items-center gap-3 mb-7">
+            <button
+              type="button"
+              onClick={downloadCV}
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors text-sm font-medium"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download Resume</span>
+            </button>
+
+            <a
+              href="#experience"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--fg-primary)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-subtle)] transition-colors text-sm font-medium"
+            >
+              <span>Experience</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://blog.alananaya.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 h-10 px-3 rounded-lg text-sm font-medium text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+            >
+              <span>Dev Blog</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          {/* Subtle Command-First Hint */}
           <button
-            className="group px-7 py-3.5 bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 text-white font-medium text-sm rounded-full shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
-            onClick={handleDownload}
+            type="button"
+            onClick={openCommandPalette}
+            className="inline-flex items-center gap-2 self-start text-xs font-mono text-[var(--fg-subtle)] hover:text-[var(--accent)] transition-colors group"
           >
-            <Download className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-            Download Resume (PDF)
+            <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>
+              Press{" "}
+              <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-hairline)] group-hover:border-[var(--accent-border)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] transition-colors">
+                {shortcutLabel}
+              </kbd>{" "}
+              to jump anywhere or switch theme
+            </span>
           </button>
-          <a
-            href="#experience"
-            className="px-7 py-3.5 glass-panel rounded-full border border-white/20 text-white/90 hover:text-white hover:bg-white/10 hover:border-white/30 text-sm font-light transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2"
-          >
-            <span>View Experience</span>
-            <ArrowRight className="w-3.5 h-3.5 text-sky-300" />
-          </a>
-          <a
-            href="https://blog.alananaya.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3.5 glass-panel rounded-full border border-white/15 text-white/80 hover:text-white hover:bg-white/10 text-sm font-light transition-all duration-300 hover:scale-105 flex items-center gap-1.5"
-          >
-            <span>Dev Blog</span>
-            <ExternalLink className="w-3.5 h-3.5 text-white/50" />
-          </a>
         </div>
 
-        {/* Hero Quick Impact Highlights Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left max-w-4xl mx-auto">
-          <div className="glass-panel p-4 rounded-xl border border-sky-500/20 bg-gradient-to-br from-sky-500/10 to-transparent">
-            <div className="flex items-center gap-2 text-sky-300 mb-1">
-              <Plane className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wider font-medium text-sky-200">
-                Current Role
-              </span>
+        {/* Right Column: Architectural Identity / Spec Card */}
+        <div className="lg:col-span-5">
+          <SpotlightCard className="p-4 sm:p-5 overflow-hidden">
+            {/* Monochrome Editorial Portrait */}
+            <div className="relative aspect-[5/4] w-full rounded-lg overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] mb-4 group">
+              <img
+                src={ProfilePic}
+                alt="Alan Anaya working at his laptop"
+                className="w-full h-full object-cover object-top grayscale contrast-[1.06] group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
+              />
+              {/* Subtle Brand Stamp Corner */}
+              <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#0A0A0B]/80 text-[#FAFAFA] backdrop-blur-sm border border-white/15">
+                <AALogo className="w-4 h-4" />
+                <span className="font-mono text-[10px] tracking-wider uppercase">
+                  alananaya.dev
+                </span>
+              </div>
             </div>
-            <p className="text-white text-sm font-normal">United Airlines</p>
-            <p className="text-white/60 text-xs font-light">Senior iOS via Luxoft</p>
-          </div>
 
-          <div className="glass-panel p-4 rounded-xl border border-white/10">
-            <div className="flex items-center gap-2 text-blue-300 mb-1">
-              <Smartphone className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wider font-medium text-white/70">
-                Experience
-              </span>
-            </div>
-            <p className="text-white text-sm font-normal">10+ Years Mobile</p>
-            <p className="text-white/60 text-xs font-light">Swift, SwiftUI & Kotlin</p>
-          </div>
-
-          <div className="glass-panel p-4 rounded-xl border border-white/10">
-            <div className="flex items-center gap-2 text-indigo-300 mb-1">
-              <ShieldCheck className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wider font-medium text-white/70">
-                Architecture
-              </span>
-            </div>
-            <p className="text-white text-sm font-normal">Native Quality</p>
-            <p className="text-white/60 text-xs font-light">Modular Swift & CI/CD</p>
-          </div>
-
-          <div className="glass-panel p-4 rounded-xl border border-white/10">
-            <div className="flex items-center gap-2 text-emerald-300 mb-1">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wider font-medium text-white/70">
-                Scale
-              </span>
-            </div>
-            <p className="text-white text-sm font-normal">Millions of Users</p>
-            <p className="text-white/60 text-xs font-light">Aviation & FinTech apps</p>
-          </div>
+            {/* Precision Spec Sheet Table */}
+            <dl className="divide-y divide-[var(--border-hairline)] text-xs">
+              <div className="py-2.5 flex items-center justify-between gap-4">
+                <dt className="font-mono uppercase tracking-wider text-[11px] text-[var(--fg-subtle)]">
+                  Role
+                </dt>
+                <dd className="font-medium text-[var(--fg-primary)] text-right">
+                  Senior iOS Developer · Luxoft
+                </dd>
+              </div>
+              <div className="py-2.5 flex items-center justify-between gap-4">
+                <dt className="font-mono uppercase tracking-wider text-[11px] text-[var(--fg-subtle)]">
+                  Client
+                </dt>
+                <dd className="font-medium text-[var(--accent)] text-right">
+                  United Airlines
+                </dd>
+              </div>
+              <div className="py-2.5 flex items-center justify-between gap-4">
+                <dt className="font-mono uppercase tracking-wider text-[11px] text-[var(--fg-subtle)]">
+                  Primary
+                </dt>
+                <dd className="font-mono text-[var(--fg-secondary)] text-right">
+                  Swift · SwiftUI · Kotlin
+                </dd>
+              </div>
+              <div className="pt-2.5 flex items-center justify-between gap-4">
+                <dt className="font-mono uppercase tracking-wider text-[11px] text-[var(--fg-subtle)]">
+                  Base
+                </dt>
+                <dd className="font-mono text-[var(--fg-secondary)] text-right inline-flex items-center gap-1.5">
+                  <span>Guadalajara, MX</span>
+                  {gdlTime && (
+                    <span className="text-[var(--fg-subtle)]">· {gdlTime}</span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          </SpotlightCard>
         </div>
       </div>
 
-      {/* Modern Scroll Down Indicator */}
-      <div className="pt-12 text-center">
-        <a
-          href="#about"
-          aria-label="Scroll to About section"
-          className="inline-flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors"
-        >
-          <span className="text-[10px] uppercase tracking-widest font-light">Explore</span>
-          <ChevronDown className="w-4 h-4 animate-bounce" />
-        </a>
+      {/* Hairline Architectural Metric Strip */}
+      <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 border border-[var(--border-hairline)] rounded-xl overflow-hidden bg-[var(--bg-surface)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
+        {metrics.map((metric, idx) => (
+          <div
+            key={metric.label}
+            className={`p-5 sm:p-6 hover:bg-[var(--accent-subtle)] transition-colors group ${
+              idx % 2 === 1 ? "border-l border-[var(--border-hairline)] lg:border-l-0" : ""
+            }`}
+          >
+            <div className="font-mono text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-[var(--fg-primary)] group-hover:text-[var(--accent)] transition-colors mb-1">
+              {metric.value}
+            </div>
+            <div className="text-xs text-[var(--fg-muted)] leading-snug">
+              {metric.label}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
 }
-
-

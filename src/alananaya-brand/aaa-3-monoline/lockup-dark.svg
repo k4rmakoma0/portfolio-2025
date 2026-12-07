@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 64" fill="none">
+  <g transform="translate(4, 6) scale(0.8125)">
+  <path stroke="#FAFAFA" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M 5 46 L 14 18 L 23 46 L 32 18 L 41 46 L 50 18 L 59 46"/>
+  <line x1="10" y1="36.5" x2="18" y2="36.5" stroke="#FAFAFA" stroke-width="3.8" stroke-linecap="round"/>
+  <line x1="28" y1="36.5" x2="36" y2="36.5" stroke="#FAFAFA" stroke-width="3.8" stroke-linecap="round"/>
+  <line x1="46" y1="36.5" x2="54" y2="36.5" stroke="#FAFAFA" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+  <line x1="72" y1="16" x2="72" y2="48" stroke="#FAFAFA" stroke-opacity="0.18" stroke-width="1.25"/>
+  <text x="88" y="39" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="24" font-weight="600" letter-spacing="-0.03em">Alan Anaya Araujo</text>
+</svg>
